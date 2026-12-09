@@ -5,12 +5,18 @@ Required:
     - offer
     - plan
     - publisher
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     offer     = string
     plan      = string
     publisher = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
